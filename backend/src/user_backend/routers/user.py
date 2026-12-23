@@ -73,7 +73,7 @@ async def update_user(user_id: int, data: UpdateUser):
 
     with Database() as db:
         user = db.scalar(q)
-        if user is not None:
+        if user is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
 
         if data.name is not None:
